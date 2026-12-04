@@ -4,31 +4,38 @@
 #include <iostream>
 #include <string>
 
-bool checkMerge(std::string A, std::string B, std::string C);
+std::string A;
+std::string B;
+std::string C;
 
+
+bool checkMerge(int i, int j);
 
 int main()
 {
     bool result;
-    result = checkMerge("chocolate", "chips", "cchocholaiptes");
+    A = "chocolate";
+    B = "chips";
+    C = "cchocholaiptes";
+    result = checkMerge(A.length(), B.length());
     std::cout << "Result:" << result;
     return 0;
 }
 
-bool checkMerge(std::string A, std::string B, std::string C) {
-    if (A.empty() && B.empty() && C.empty()) {
+bool checkMerge(int i, int j) {
+    if (i == A.length() && j == B.length() && (i+j) == C.length()) {
         return true;
     }
-    if (A.empty() && !B.empty() && C.empty()) {
+    if (i == A.length() && j != B.length() && (i+j) == C.length()) {
         return false;
     }
-    if (!A.empty() && B.empty() && C.empty()) {
+    if (i != A.length() && j == B.length() && (i+j) == C.length()) {
         return false;
     }
 
-    if ((!A.empty()) && (A[0] == C[0]) && checkMerge(A.substr(1), B, C.substr(1))) {
+    if ((i != A.length()) && (A[0] == C[0]) && checkMerge(i+1, j)) {
         return true;
-    } else if ((!B.empty()) && (B[0] == C[0]) && checkMerge(A, B.substr(1), C.substr(1))) {
+    } else if ((j != B.length()) && (B[0] == C[0]) && checkMerge(i, j+1)) {
         return true;
     }
     return false;
