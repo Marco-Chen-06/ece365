@@ -4,15 +4,32 @@
 #include <iostream>
 #include <string>
 
-void checkMerge(std::string A, std::string B, std::string C);
+bool checkMerge(std::string A, std::string B, std::string C);
 
 
 int main()
 {
-    checkMerge("Hi", "Bye", "asd");
+    bool result;
+    result = checkMerge("chocolate", "chips", "cchocholaiptes");
+    std::cout << "Result:" << result;
     return 0;
 }
 
-void checkMerge(std::string A, std::string B, std::string C) {
-    std::cout << "A: " << A << "\nB: " << B << "\nC: " << C << "\n";  
+bool checkMerge(std::string A, std::string B, std::string C) {
+    if (A.empty() && B.empty() && C.empty()) {
+        return true;
+    }
+    if (A.empty() && !B.empty() && C.empty()) {
+        return false;
+    }
+    if (!A.empty() && B.empty() && C.empty()) {
+        return false;
+    }
+
+    if ((!A.empty()) && (A[0] == C[0]) && checkMerge(A.substr(1), B, C.substr(1))) {
+        return true;
+    } else if ((!B.empty()) && (B[0] == C[0]) && checkMerge(A, B.substr(1), C.substr(1))) {
+        return true;
+    }
+    return false;
 }
